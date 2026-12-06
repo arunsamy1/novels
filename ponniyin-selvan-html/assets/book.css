@@ -304,15 +304,79 @@ a:hover { text-decoration: underline; text-underline-offset: .22em; }
 }
 
 /* illustration slot (filled later from images/manifest.js) */
-figure.illus { margin: 2.2em 0; }
+/* ---------- illustrations ----------------------------------------------
+   Side figures sit in the page margin on wide screens, float beside the
+   text on medium ones, and become plain blocks on phones.               */
+
+:root { --fig-w: 15.5rem; --fig-gap: 2rem; }
+
+figure.illus {
+  margin: .4rem 0 1.4rem;
+  font-family: var(--font-ui);
+}
 figure.illus img {
-  display: block; width: 100%; height: auto; border-radius: 10px;
-  box-shadow: 0 6px 24px -12px var(--shadow-lift);
+  display: block; width: 100%; height: auto; border-radius: 8px;
+  background: var(--paper-2);
+  box-shadow: 0 4px 18px -10px var(--shadow-lift);
 }
+.illus__link { display: block; }
+.illus__link:hover img { box-shadow: 0 7px 22px -8px var(--shadow-lift); }
 figure.illus figcaption {
-  margin-top: .6rem; font-family: var(--font-ui); font-size: .78rem;
-  color: var(--ink-faint); text-align: center; line-height: 1.5;
+  margin-top: .5rem; font-size: .76rem; line-height: 1.5;
+  color: var(--ink-faint); text-align: left;
 }
+html[data-theme="dark"] figure.illus img { filter: brightness(.84) contrast(1.06); }
+html[data-theme="sepia"] figure.illus img { filter: sepia(.12); }
+
+/* phones: a plain block, centred, never oversized */
+figure.illus--right, figure.illus--left {
+  max-width: 22rem; margin-left: auto; margin-right: auto;
+}
+figure.illus--right figcaption, figure.illus--left figcaption { text-align: center; }
+
+/* medium: float beside the text, inside the measure */
+@media (min-width: 46rem) {
+  figure.illus--right, figure.illus--left {
+    width: var(--fig-w); max-width: 42%;
+    margin-top: .45rem; margin-bottom: 1rem;
+  }
+  figure.illus--right { float: right; clear: right; margin-left: var(--fig-gap); margin-right: 0; }
+  figure.illus--left  { float: left;  clear: left;  margin-right: var(--fig-gap); margin-left: 0; }
+  figure.illus--right figcaption, figure.illus--left figcaption { text-align: left; }
+}
+
+/* Wide: pull the float out into the page margin so the text keeps its full
+   measure. A negative outer margin of (width + gap) collapses the float's
+   margin box, so line boxes are not shortened.
+
+   This is only safe when the margin is actually wide enough:
+       viewport >= measure + 2 * (fig-w + fig-gap)
+   fig-w + fig-gap = 17.5rem, so the threshold is measure + 35rem. Because
+   the measure is reader-selectable, each setting gets its own query — using
+   one viewport-only breakpoint pushes the figures off-screen and produces a
+   horizontal scrollbar at the wider settings. "full" has no margin at all,
+   so it is never pulled and the figures simply float inside the text. */
+@media (min-width: 79rem) {
+  html[data-width="narrow"] figure.illus--right { margin-right: calc(-1 * (var(--fig-w) + var(--fig-gap))); margin-left: 0; }
+  html[data-width="narrow"] figure.illus--left  { margin-left:  calc(-1 * (var(--fig-w) + var(--fig-gap))); margin-right: 0; }
+}
+@media (min-width: 91rem) {
+  html[data-width="medium"] figure.illus--right,
+  html:not([data-width]) figure.illus--right { margin-right: calc(-1 * (var(--fig-w) + var(--fig-gap))); margin-left: 0; }
+  html[data-width="medium"] figure.illus--left,
+  html:not([data-width]) figure.illus--left  { margin-left:  calc(-1 * (var(--fig-w) + var(--fig-gap))); margin-right: 0; }
+}
+@media (min-width: 105rem) {
+  html[data-width="wide"] figure.illus--right { margin-right: calc(-1 * (var(--fig-w) + var(--fig-gap))); margin-left: 0; }
+  html[data-width="wide"] figure.illus--left  { margin-left:  calc(-1 * (var(--fig-w) + var(--fig-gap))); margin-right: 0; }
+}
+
+/* a full-width plate, when a picture deserves the whole column */
+figure.illus--full { max-width: 100%; margin: 2rem auto; }
+figure.illus--full figcaption { text-align: center; }
+
+/* the prose must not ride up beside a figure it does not belong to */
+.prose > hr.scene { clear: both; }
 
 /* ---------- chapter footer nav ----------------------------------------- */
 
@@ -487,5 +551,7 @@ figure.illus figcaption {
 @media print {
   .bar, .progress, .drawer, .scrim, .sheet, .pager, .resume { display: none !important; }
   body { background: #fff; color: #000; font-size: 11pt; }
+  figure.illus { float: none !important; margin: 1em auto !important;
+                 max-width: 60% !important; page-break-inside: avoid; }
   .wrap { max-width: none; }
 }

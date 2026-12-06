@@ -272,28 +272,6 @@
     if (first) setTimeout(function () { first.scrollIntoView({ block: "center" }); }, 90);
   }
 
-  /* ---------- illustrations (dropped in later) -------------------------- */
-  function injectImages() {
-    var man = window.PS_IMAGES;
-    if (!man || PAGE.kind !== "chapter") return;
-    var list = man[PAGE.vol + "-" + PAGE.ch];
-    if (!list || !list.length) return;
-    var paras = Array.prototype.slice.call(document.querySelectorAll(".prose > p"));
-    list.forEach(function (im) {
-      var fig = el("figure", "illus");
-      var img = el("img");
-      img.src = (im.src.indexOf("/") === 0 || /^https?:/.test(im.src)) ? im.src : ROOT + "images/" + im.src;
-      img.alt = im.alt || im.caption || "";
-      img.loading = "lazy";
-      fig.appendChild(img);
-      if (im.caption) fig.appendChild(el("figcaption", null, im.caption));
-      var after = typeof im.after === "number" ? im.after : 0;
-      var anchor = paras[Math.min(after, paras.length - 1)];
-      if (anchor) anchor.parentNode.insertBefore(fig, anchor.nextSibling);
-      else $(".prose").appendChild(fig);
-    });
-  }
-
   /* ---------- progress + resume ----------------------------------------- */
   function chapterRuntime() {
     var bar = el("div", "progress"); document.body.appendChild(bar);
@@ -435,7 +413,7 @@
     applyWidth(width0);
     applySize(store("fs") == null ? SIZE_DEFAULT : store("fs"));
 
-    if (PAGE.kind === "chapter") { chapterRuntime(); highlightQuery(); injectImages(); }
+    if (PAGE.kind === "chapter") { chapterRuntime(); highlightQuery(); }
     if (PAGE.kind === "home") homeRuntime();
     markToc();
 

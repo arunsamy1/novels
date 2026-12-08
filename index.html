@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ta" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>கல்கி நூலகம் — வரலாற்றுப் புதினங்கள்</title>
+<style>
+/* ==========================================================================
+   கல்கி நூலகம் — self-contained landing page. No external assets.
+   Palette and ornaments match the two readers (assets/book.css).
+   ========================================================================== */
+:root {
+  --paper:#faf6ee; --paper-2:#f3ece0; --paper-3:#e9dfcd;
+  --ink:#2a241e; --ink-soft:#574b3e; --ink-faint:#8b7d6b;
+  --rule:#ddd0b8; --rule-soft:#e8ddc9;
+  --accent:#96331f; --accent-soft:#b9543c; --gold:#a8812f;
+  --shadow:rgba(72,54,30,.13); --shadow-lift:rgba(72,54,30,.22);
+  --b1:#96331f; --b2:#1f6f6b;
+  --font-tamil:"Noto Serif Tamil","Tiro Tamil","Lohit Tamil Classical","Lohit Tamil",
+               "Latha","Nirmala UI","Tamil Sangam MN","InaiMathi","Noto Sans Tamil",Georgia,serif;
+  --font-ui:"Noto Sans Tamil","Nirmala UI","Tamil Sangam MN","Latha",
+            system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --ctl:2.6rem; --ctl-fs:.88rem; --radius:14px;
+}
+html[data-theme="dark"] {
+  --paper:#15120f; --paper-2:#1d1915; --paper-3:#272118;
+  --ink:#e9e0d2; --ink-soft:#bdb2a1; --ink-faint:#8d8172;
+  --rule:#39311f; --rule-soft:#2a241a;
+  --accent:#e08a6c; --accent-soft:#c97557; --gold:#d0a84f;
+  --shadow:rgba(0,0,0,.45); --shadow-lift:rgba(0,0,0,.6);
+  --b1:#e08a6c; --b2:#4fbdb6;
+}
+html[data-theme="sepia"] {
+  --paper:#efe3cb; --paper-2:#e7d9bd; --paper-3:#dcc9a6;
+  --ink:#3a2d1c; --ink-soft:#5e4c33; --ink-faint:#8a7452;
+  --rule:#cdb892; --rule-soft:#dac9a5;
+  --b1:#8c2f1c; --b2:#1b6460;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--font-tamil); font-size: 1.0625rem; line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+
+.bar {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; gap: .55rem;
+  padding: .6rem clamp(.7rem, 3vw, 1.4rem);
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(10px) saturate(1.3);
+  -webkit-backdrop-filter: blur(10px) saturate(1.3);
+  border-bottom: 1px solid var(--rule-soft);
+  font-family: var(--font-ui);
+}
+.bar__crumb { flex: 1; min-width: 0; font-size: .95rem; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar__crumb b { color: var(--ink); font-weight: 600; }
+.seg {
+  display: inline-flex; align-items: stretch; height: var(--ctl);
+  border: 1px solid var(--rule); border-radius: 10px;
+  background: var(--paper-2); overflow: hidden; font-family: var(--font-ui);
+}
+.seg button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 2.45rem; padding: 0 .6rem;
+  border: 0; background: transparent; color: var(--ink-soft);
+  font: inherit; font-size: var(--ctl-fs); line-height: 1; cursor: pointer;
+  transition: background .14s, color .14s;
+}
+.seg button + button { border-left: 1px solid var(--rule-soft); }
+.seg button:hover { background: var(--paper-3); color: var(--ink); }
+.seg button.is-on { background: var(--accent); color: var(--paper); }
+#theme-seg button::before { content: ""; width: .85rem; height: .85rem; border-radius: 50%; border: 1px solid var(--ink-faint); }
+#theme-seg button[data-t="light"]::before { background: #faf6ee; }
+#theme-seg button[data-t="sepia"]::before { background: #e7d9bd; }
+#theme-seg button[data-t="dark"]::before  { background: #241f1a; }
+
+.wrap { padding: 0 clamp(1rem, 4vw, 2rem) 4rem; }
+.cover, .rule-orn, .books, .about { max-width: 46rem; margin-left: auto; margin-right: auto; }
+.cover { padding: clamp(2.5rem, 9vw, 5rem) 0 1rem; text-align: center; }
+.cover__orn { color: var(--gold); font-size: 1.4rem; letter-spacing: .5em; opacity: .75; margin-bottom: 1.1rem; }
+.cover__title { margin: 0; font-size: clamp(2rem, 8.5vw, 3.4rem); line-height: 1.22; font-weight: 600; letter-spacing: -.01em; }
+.cover__sub { margin: .7rem 0 0; color: var(--accent); font-size: clamp(1rem, 3.6vw, 1.2rem); }
+.cover__by { margin: 1.4rem 0 0; font-family: var(--font-ui); font-size: .92rem; color: var(--ink-soft); }
+.cover__meta { margin: .35rem 0 0; font-family: var(--font-ui); font-size: .8rem; color: var(--ink-faint); }
+
+.rule-orn { display: flex; align-items: center; gap: 1rem; margin: 2.2rem auto; max-width: 20rem; color: var(--gold); }
+.rule-orn::before, .rule-orn::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--rule), transparent); }
+.rule-orn span { font-size: .9rem; opacity: .8; }
+
+.books { display: grid; gap: 1.1rem; margin: 0 auto 2.6rem; padding: 0; list-style: none; }
+.book {
+  position: relative; display: block;
+  padding: 1.35rem 1.4rem 1.35rem 1.7rem;
+  border: 1px solid var(--rule); border-radius: var(--radius);
+  background: var(--paper-2); color: var(--ink); text-decoration: none;
+  overflow: hidden;
+  transition: transform .16s cubic-bezier(.2,.7,.3,1), box-shadow .16s, border-color .16s;
+}
+.book::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--vc, var(--accent)); }
+.book:hover, .book:focus-visible {
+  transform: translateY(-2px); box-shadow: 0 8px 24px -10px var(--shadow-lift);
+  border-color: var(--ink-faint); text-decoration: none;
+}
+.book__orn { color: var(--vc, var(--gold)); font-size: .85rem; letter-spacing: .4em; opacity: .7; }
+.book__t { display: block; margin: .3rem 0 0; font-size: clamp(1.45rem, 5.6vw, 1.95rem); line-height: 1.3; font-weight: 600; }
+.book__by { display: block; margin: .45rem 0 0; font-family: var(--font-ui); font-size: .84rem; color: var(--ink-soft); }
+.book__c { display: block; margin: .25rem 0 0; font-family: var(--font-ui); font-size: .78rem; letter-spacing: .04em; color: var(--ink-faint); }
+.book__d { display: block; margin: .8rem 0 0; font-size: .97rem; line-height: 1.75; color: var(--ink-soft); }
+.book__parts { display: flex; flex-wrap: wrap; gap: .4rem; margin: .95rem 0 0; }
+.book__parts span {
+  font-family: var(--font-ui); font-size: .74rem; letter-spacing: .03em;
+  padding: .26rem .6rem; border: 1px solid var(--rule); border-radius: 999px;
+  background: var(--paper); color: var(--ink-soft);
+}
+.book__go { display: inline-block; margin: 1.05rem 0 0; font-family: var(--font-ui); font-size: .86rem; font-weight: 600; color: var(--vc, var(--accent)); }
+
+.about { border-top: 1px solid var(--rule-soft); padding-top: 1.6rem; font-family: var(--font-ui); font-size: .86rem; line-height: 1.8; color: var(--ink-faint); }
+.about h2 { margin: 0 0 .5rem; font-family: var(--font-tamil); font-size: 1.05rem; color: var(--ink-soft); font-weight: 600; }
+.about b { color: var(--ink-soft); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } .book:hover { transform: none; } }
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="bar__crumb"><b>கல்கி நூலகம்</b></div>
+  <div class="seg" id="theme-seg" role="group" aria-label="நிறத்தோற்றம்">
+    <button data-t="light" title="நிறத்தோற்றம்: ஒளி" aria-label="நிறத்தோற்றம்: ஒளி"></button>
+    <button data-t="sepia" title="நிறத்தோற்றம்: செப்பியா" aria-label="நிறத்தோற்றம்: செப்பியா"></button>
+    <button data-t="dark" title="நிறத்தோற்றம்: இருள்" aria-label="நிறத்தோற்றம்: இருள்"></button>
+  </div>
+</div>
+
+<main class="wrap">
+  <header class="cover">
+    <div class="cover__orn">❦ ❦ ❦</div>
+    <h1 class="cover__title">கல்கி நூலகம்</h1>
+    <p class="cover__sub">இரண்டு புதினங்கள் · ஒன்பது பாகங்கள் · 501 அத்தியாயங்கள்</p>
+    <p class="cover__by"><strong>அமரர் கல்கி</strong> — கல்கி ரா. கிருஷ்ணமூர்த்தி</p>
+    <p class="cover__meta">வரலாற்றுப் புதினங்கள் · படிக்கத் தயாராக</p>
+  </header>
+
+  <div class="rule-orn"><span>❧</span></div>
+
+  <ul class="books">
+    <li>
+      <a class="book" href="ponniyin-selvan-html/index.html" style="--vc:var(--b1)">
+        <span class="book__orn">❦ ❦ ❦</span>
+        <span class="book__t">பொன்னியின் செல்வன்</span>
+        <span class="book__by">அமரர் கல்கி</span>
+        <span class="book__c">ஐந்து பாகங்கள் · 292 அத்தியாயங்கள்</span>
+        <span class="book__d">சோழப் பேரரசின் பொற்காலம் — வந்தியத்தேவன், அருள்மொழிவர்மன், குந்தவை, நந்தினி ஆகியோரின் கதை.</span>
+        <span class="book__parts">
+          <span>1 · புது வெள்ளம்</span><span>2 · சுழற்காற்று</span><span>3 · கொலை வாள்</span><span>4 · மணிமகுடம்</span><span>5 · தியாகச் சிகரம்</span>
+        </span>
+        <span class="book__go">படிக்கத் தொடங்கு →</span>
+      </a>
+    </li>
+    <li>
+      <a class="book" href="sivagamiyin-sabatham-html/index.html" style="--vc:var(--b2)">
+        <span class="book__orn">❦ ❦ ❦</span>
+        <span class="book__t">சிவகாமியின் சபதம்</span>
+        <span class="book__by">அமரர் கல்கி</span>
+        <span class="book__c">நான்கு பாகங்கள் · 209 அத்தியாயங்கள்</span>
+        <span class="book__d">பல்லவ காஞ்சியின் வீழ்ச்சியும் எழுச்சியும் — மகேந்திர பல்லவன், நரசிம்மன், ஆயனர், சிவகாமி ஆகியோரின் கதை.</span>
+        <span class="book__parts">
+          <span>1 · பூகம்பம்</span><span>2 · காஞ்சி முற்றுகை</span><span>3 · பிக்ஷுவின் காதல்</span><span>4 · சிதைந்த கனவு</span>
+        </span>
+        <span class="book__go">படிக்கத் தொடங்கு →</span>
+      </a>
+    </li>
+  </ul>
+
+  <section class="about">
+    <h2>இந்த நூலகம்</h2>
+    <p>ஒவ்வொரு புதினமும் தனித்தனியே, இணையத் தொடர்பு இல்லாமல் படிக்கக்கூடிய HTML பதிப்பு. ஒவ்வொரு நூலிலும் பொருளடக்கம், தேடல், எழுத்து அளவு, பக்க அகலம், நிறத்தோற்றம் ஆகிய வசதிகள் உள்ளன.</p>
+    <p>நூலுக்குள் விசைப்பலகை: <b>/</b> தேடல் · <b>c</b> பொருளடக்கம் · <b>h</b> முதல் பக்கம் · <b>t</b> நிறத்தோற்றம் · <b>+ −</b> எழுத்து அளவு · <b>[ ]</b> பக்க அகலம் · <b>← →</b> அத்தியாயம் மாற்று.</p>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var LS = "ps:";                       /* same key the readers use */
+  var THEMES = ["light", "sepia", "dark"];
+  function get(k) { try { var r = localStorage.getItem(LS + k); return r == null ? null : JSON.parse(r); } catch (e) { return null; } }
+  function set(k, v) { try { localStorage.setItem(LS + k, JSON.stringify(v)); } catch (e) {} }
+
+  var seg = document.getElementById("theme-seg");
+  function apply(t, save) {
+    if (THEMES.indexOf(t) < 0) t = "light";
+    document.documentElement.setAttribute("data-theme", t);
+    if (save) set("theme", t);
+    var bs = seg.querySelectorAll("button");
+    for (var i = 0; i < bs.length; i++) bs[i].classList.toggle("is-on", bs[i].dataset.t === t);
+  }
+  seg.addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-t]");
+    if (b) apply(b.dataset.t, true);
+  });
+  addEventListener("keydown", function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === "t" || e.key === "T") {
+      var cur = document.documentElement.getAttribute("data-theme") || "light";
+      apply(THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length], true);
+    }
+  });
+
+  apply(get("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"), false);
+})();
+</script>
+</body>
+</html>

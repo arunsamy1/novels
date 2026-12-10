@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>கல்கி நூலகம் — வரலாற்றுப் புதினங்கள்</title>
+<title>தமிழ் நூலகம் — புதினங்களும் இதிஹாஸமும்</title>
 <style>
 /* ==========================================================================
-   கல்கி நூலகம் — self-contained landing page. No external assets.
-   Palette and ornaments match the two readers (assets/book.css).
+   தமிழ் நூலகம் — self-contained landing page. No external assets.
+   Palette and ornaments match the readers (assets/book.css).
    ========================================================================== */
 :root {
   --paper:#faf6ee; --paper-2:#f3ece0; --paper-3:#e9dfcd;
@@ -16,7 +16,7 @@
   --rule:#ddd0b8; --rule-soft:#e8ddc9;
   --accent:#96331f; --accent-soft:#b9543c; --gold:#a8812f;
   --shadow:rgba(72,54,30,.13); --shadow-lift:rgba(72,54,30,.22);
-  --b1:#96331f; --b2:#1f6f6b;
+  --b1:#96331f; --b2:#1f6f6b; --b3:#8a6a1c;
   --font-tamil:"Noto Serif Tamil","Tiro Tamil","Lohit Tamil Classical","Lohit Tamil",
                "Latha","Nirmala UI","Tamil Sangam MN","InaiMathi","Noto Sans Tamil",Georgia,serif;
   --font-ui:"Noto Sans Tamil","Nirmala UI","Tamil Sangam MN","Latha",
@@ -29,13 +29,13 @@ html[data-theme="dark"] {
   --rule:#39311f; --rule-soft:#2a241a;
   --accent:#e08a6c; --accent-soft:#c97557; --gold:#d0a84f;
   --shadow:rgba(0,0,0,.45); --shadow-lift:rgba(0,0,0,.6);
-  --b1:#e08a6c; --b2:#4fbdb6;
+  --b1:#e08a6c; --b2:#4fbdb6; --b3:#d6ae4a;
 }
 html[data-theme="sepia"] {
   --paper:#efe3cb; --paper-2:#e7d9bd; --paper-3:#dcc9a6;
   --ink:#3a2d1c; --ink-soft:#5e4c33; --ink-faint:#8a7452;
   --rule:#cdb892; --rule-soft:#dac9a5;
-  --b1:#8c2f1c; --b2:#1b6460;
+  --b1:#8c2f1c; --b2:#1b6460; --b3:#7a5c14;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -126,7 +126,7 @@ a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset:
 </head>
 <body>
 <div class="bar">
-  <div class="bar__crumb"><b>கல்கி நூலகம்</b></div>
+  <div class="bar__crumb"><b>தமிழ் நூலகம்</b></div>
   <div class="seg" id="theme-seg" role="group" aria-label="நிறத்தோற்றம்">
     <button data-t="light" title="நிறத்தோற்றம்: ஒளி" aria-label="நிறத்தோற்றம்: ஒளி"></button>
     <button data-t="sepia" title="நிறத்தோற்றம்: செப்பியா" aria-label="நிறத்தோற்றம்: செப்பியா"></button>
@@ -137,10 +137,10 @@ a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset:
 <main class="wrap">
   <header class="cover">
     <div class="cover__orn">❦ ❦ ❦</div>
-    <h1 class="cover__title">கல்கி நூலகம்</h1>
-    <p class="cover__sub">இரண்டு புதினங்கள் · ஒன்பது பாகங்கள் · 501 அத்தியாயங்கள்</p>
-    <p class="cover__by"><strong>அமரர் கல்கி</strong> — கல்கி ரா. கிருஷ்ணமூர்த்தி</p>
-    <p class="cover__meta">வரலாற்றுப் புதினங்கள் · படிக்கத் தயாராக</p>
+    <h1 class="cover__title">தமிழ் நூலகம்</h1>
+    <p class="cover__sub">மூன்று நூல்கள் · பதினெட்டு பாகங்கள் · 607 பகுதிகள்</p>
+    <p class="cover__by">அமரர் கல்கியின் வரலாற்றுப் புதினங்கள் · ராமாயண ப்ரவசனம்</p>
+    <p class="cover__meta">இணையத் தொடர்பின்றி படிக்கத் தயாராக</p>
   </header>
 
   <div class="rule-orn"><span>❧</span></div>
@@ -172,12 +172,25 @@ a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset:
         <span class="book__go">படிக்கத் தொடங்கு →</span>
       </a>
     </li>
+    <li>
+      <a class="book" href="ramayana-navaham-html/index.html" style="--vc:var(--b3)">
+        <span class="book__orn">❦ ❦ ❦</span>
+        <span class="book__t">ராமாயண நவாஹம்</span>
+        <span class="book__by">பூஜ்ய ஸ்ரீ சுவாமி ப்ரம்மயோகானந்தா</span>
+        <span class="book__c">ஒன்பது நவாஹங்கள் · 106 பகுதிகள்</span>
+        <span class="book__d">வால்மீகி ராமாயணத்தை ஒன்பது நாள் ப்ரவசனமாக — வால்மீகியின் கதை முதல் ஸ்ரீராமர் பட்டாபிஷேகம் வரை; நூலின் 28 வண்ணப் படங்களுடன்.</span>
+        <span class="book__parts">
+          <span>1 · வால்மீகியின் கதை</span><span>2 · ராமாயணம் பிறந்த கதை</span><span>3 · பால காண்டம்</span><span>4–5 · அயோத்யா காண்டம்</span><span>6–7 · ஆரண்ய காண்டம்</span><span>8 · கிஷ்கிந்தா–சுந்தர காண்டம்</span><span>9 · யுத்த காண்டம்</span>
+        </span>
+        <span class="book__go">படிக்கத் தொடங்கு →</span>
+      </a>
+    </li>
   </ul>
 
   <section class="about">
     <h2>இந்த நூலகம்</h2>
-    <p>ஒவ்வொரு புதினமும் தனித்தனியே, இணையத் தொடர்பு இல்லாமல் படிக்கக்கூடிய HTML பதிப்பு. ஒவ்வொரு நூலிலும் பொருளடக்கம், தேடல், எழுத்து அளவு, பக்க அகலம், நிறத்தோற்றம் ஆகிய வசதிகள் உள்ளன.</p>
-    <p>நூலுக்குள் விசைப்பலகை: <b>/</b> தேடல் · <b>c</b> பொருளடக்கம் · <b>h</b> முதல் பக்கம் · <b>t</b> நிறத்தோற்றம் · <b>+ −</b> எழுத்து அளவு · <b>[ ]</b> பக்க அகலம் · <b>← →</b> அத்தியாயம் மாற்று.</p>
+    <p>ஒவ்வொரு நூலும் தனித்தனியே, இணையத் தொடர்பு இல்லாமல் படிக்கக்கூடிய HTML பதிப்பு. ஒவ்வொரு நூலிலும் பொருளடக்கம், தேடல், எழுத்து அளவு, பக்க அகலம், நிறத்தோற்றம் ஆகிய வசதிகள் உள்ளன.</p>
+    <p>நூலுக்குள் விசைப்பலகை: <b>/</b> தேடல் · <b>c</b> பொருளடக்கம் · <b>h</b> முதல் பக்கம் · <b>t</b> நிறத்தோற்றம் · <b>+ −</b> எழுத்து அளவு · <b>[ ]</b> பக்க அகலம் · <b>← →</b> அத்தியாயம் / பகுதி மாற்று.</p>
   </section>
 </main>
 
